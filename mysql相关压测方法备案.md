@@ -1,8 +1,8 @@
-包括sysbench、tpcc、mysqlslap，具体参数需进一步调整:
-前置条件:安装sysbench,tpcc，mysqlslap这三个软件:
+    包括sysbench、tpcc、mysqlslap，具体参数需进一步调整:
+    前置条件:安装sysbench,tpcc，mysqlslap这三个软件:
 
-# 性能测试 sysbench ---oltp
-def self.test_sysbench_oltp_prepare(conn,ip,port,password,sysbench_dir)
+    # 性能测试 sysbench ---oltp
+    def self.test_sysbench_oltp_prepare(conn,ip,port,password,sysbench_dir)
       system("#{conn} -e \'drop database if exists test_sysbench\'")
       system("#{conn} -e \'create database test_sysbench\'")
       system("/usr/local/bin/sysbench  --mysql-host=#{ip} --mysql-port=#{port} \
